@@ -18,7 +18,7 @@ beforeEach(function () {
 describe('Create Lead', function () {
     it('can create a lead', function () {
         Http::fake([
-            '*/api/v2/affiliate/leads' => Http::response([
+            '*/api/v2/affiliate/leads?*' => Http::response([
                 'status' => 1,
                 'info' => [
                     'status' => 'success',
@@ -49,7 +49,7 @@ describe('Create Lead', function () {
 
     it('makes POST request to correct endpoint', function () {
         Http::fake([
-            '*/api/v2/affiliate/leads' => Http::response([
+            '*/api/v2/affiliate/leads?*' => Http::response([
                 'status' => 1,
                 'info' => [
                     'status' => 'success',
@@ -76,7 +76,7 @@ describe('Create Lead', function () {
 
     it('sends lead data in request body', function () {
         Http::fake([
-            '*/api/v2/affiliate/leads' => Http::response([
+            '*/api/v2/affiliate/leads?*' => Http::response([
                 'status' => 1,
                 'info' => [
                     'status' => 'success',
@@ -108,7 +108,7 @@ describe('Create Lead', function () {
 
     it('throws UnexpectedResponseException on invalid response', function () {
         Http::fake([
-            '*/api/v2/affiliate/leads' => Http::response([
+            '*/api/v2/affiliate/leads?*' => Http::response([
                 'status' => 1,
                 'info' => 'string',
             ], 200),

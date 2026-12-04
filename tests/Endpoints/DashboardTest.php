@@ -70,7 +70,9 @@ describe('Network Summary', function () {
         $this->dashboard->networkSummary($req);
 
         Http::assertSent(function ($request) {
-            return $request['preset'] === 'last_7_days';
+            parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+            return $query['preset'] === 'last_7_days';
         });
     });
 
@@ -146,8 +148,10 @@ describe('API Interaction', function () {
         $this->dashboard->networkSummary($req);
 
         Http::assertSent(function ($request) {
-            return $request['rangeFrom'] === '2024-01-01' &&
-                   $request['rangeTo'] === '2024-12-31';
+            parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+            return $query['rangeFrom'] === '2024-01-01' &&
+                   $query['rangeTo'] === '2024-12-31';
         });
     });
 });

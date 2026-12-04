@@ -53,10 +53,12 @@ describe('HTTP Methods', function () {
             ->and($result['data'])->toBe(['created' => true]);
 
         Http::assertSent(function ($request) {
+            parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
             return str_contains($request->url(), 'https://test.scaletrk.com/api/test') &&
                    $request->method() === 'POST' &&
                    $request['name'] === 'John' &&
-                   $request['api-key'] === 'test-api-key';
+                   $query['api-key'] === 'test-api-key';
         });
     });
 
